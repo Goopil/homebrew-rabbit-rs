@@ -42,22 +42,19 @@ class RabbitRs < Formula
     end
   end
 
-  def post_install
-    php_config = formula_opt_bin("php")/"php-config"
-    ext_dir = Utils.safe_popen_read(php_config, "--extension-dir").strip
-    php_version = Utils.safe_popen_read(php_config, "--version").strip
-    php_major_minor = php_version.split(".")[0, 2].join(".")
-
-    # Homebrew PHP scans #{etc}/php/{version}/conf.d/ not #{etc}/php/conf.d/
-    ini_path = etc/"php"/php_major_minor/"conf.d"/"ext-rabbit_rs.ini"
-
-    ext_so = Pathname.new(ext_dir)/"rabbit_rs.so"
-    ohai "Installing rabbit_rs.so into #{ext_dir}"
-    ln_sf libexec/"rabbit_rs.so", ext_so
-
-    ohai "Creating INI file at #{ini_path}"
-    ini_path.dirname.mkpath
-    File.write(ini_path, "extension=rabbit_rs.so\n")
+  post_install_steps do
+    run "/bin/sh", args: ["-c", <<~SH], writable_paths: ["{{etc}}/php", "{{HOMEBREW_PREFIX}}/lib/php"]
+      set -eu
+      php_config="{{HOMEBREW_PREFIX}}/opt/php/bin/php-config"
+      ext_dir="$("$php_config" --extension-dir)"
+      php_version="$("$php_config" --version)"
+      php_minor="${php_version#*.}"
+      php_major_minor="${php_version%%.*}.${php_minor%%.*}"
+      ini_dir="{{etc}}/php/$php_major_minor/conf.d"
+      ln -sf "{{libexec}}/rabbit_rs.so" "$ext_dir/rabbit_rs.so"
+      mkdir -p "$ini_dir"
+      printf 'extension=rabbit_rs.so\\n' > "$ini_dir/ext-rabbit_rs.ini"
+    SH
   end
 
   def uninstall

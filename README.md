@@ -20,6 +20,12 @@ brew install rabbit-rs
 brew uninstall rabbit-rs
 ```
 
+Homebrew does not run the formula's `uninstall` method. After uninstalling,
+the `ext-rabbit_rs.ini` file in the active PHP version's `conf.d` directory
+and the `rabbit_rs.so` symlink in `php-config --extension-dir` may remain.
+Remove those files after confirming they belong to Rabbit RS; `php --ini`
+shows the active configuration directory.
+
 ## Alternative installation
 
 For Linux, Intel Macs, or other PHP versions, use [PIE](https://github.com/pie-php):
