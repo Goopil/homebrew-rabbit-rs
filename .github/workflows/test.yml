@@ -7,7 +7,16 @@ on:
 jobs:
   formula:
     runs-on: macos-15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: ruby tests/post_install_test.rb
       - run: brew style Formula/rabbit-rs.rb
+      - name: Audit and install the candidate formula
+        run: |
+          brew trust goopil/rabbit-rs
+          brew tap goopil/rabbit-rs
+          cp Formula/rabbit-rs.rb "$(brew --repository goopil/rabbit-rs)/Formula/rabbit-rs.rb"
+          brew audit --strict --formula goopil/rabbit-rs/rabbit-rs
+          brew install --formula goopil/rabbit-rs/rabbit-rs
+          brew test goopil/rabbit-rs/rabbit-rs
