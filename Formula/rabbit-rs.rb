@@ -10,7 +10,7 @@ class RabbitRs < Formula
     strategy :github_latest
   end
 
-  depends_on "php"
+  depends_on "php@8.5"
 
   # PHP 8.5 macOS arm64 NTS binary.
   resource "php85" do
@@ -19,7 +19,7 @@ class RabbitRs < Formula
   end
 
   def install
-    php_version = Utils.safe_popen_read(formula_opt_bin("php")/"php-config", "--version").strip
+    php_version = Utils.safe_popen_read(formula_opt_bin("php@8.5")/"php-config", "--version").strip
     php_major_minor = php_version.split(".")[0, 2].join(".")
 
     supported = ["8.4", "8.5"]
@@ -45,7 +45,7 @@ class RabbitRs < Formula
   post_install_steps do
     run "/bin/sh", args: ["-c", <<~SH], writable_paths: ["{{etc}}/php", "{{HOMEBREW_PREFIX}}/lib/php"]
       set -eu
-      php_config="{{HOMEBREW_PREFIX}}/opt/php/bin/php-config"
+      php_config="{{HOMEBREW_PREFIX}}/opt/php@8.5/bin/php-config"
       ext_dir="$("$php_config" --extension-dir)"
       php_version="$("$php_config" --version)"
       php_minor="${php_version#*.}"
@@ -58,7 +58,7 @@ class RabbitRs < Formula
   end
 
   def uninstall
-    php_config = formula_opt_bin("php")/"php-config"
+    php_config = formula_opt_bin("php@8.5")/"php-config"
     php_version = Utils.safe_popen_read(php_config, "--version").strip
     php_major_minor = php_version.split(".")[0, 2].join(".")
 
@@ -71,6 +71,6 @@ class RabbitRs < Formula
   end
 
   test do
-    assert_match "rabbit_rs", shell_output("#{formula_opt_bin("php")}/php -m")
+    assert_match "rabbit_rs", shell_output("#{formula_opt_bin("php@8.5")}/php -m")
   end
 end
