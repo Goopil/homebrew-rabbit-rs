@@ -1,8 +1,8 @@
 class RabbitRs < Formula
   desc "High-performance RabbitMQ transport for PHP, powered by Rust"
   homepage "https://github.com/Goopil/rabbit-rs"
-  url "https://github.com/Goopil/rabbit-rs/releases/download/v0.3.14/php_rabbit_rs-v0.3.14_php8.4-arm64-darwin-bsdlibc-nts.zip"
-  sha256 "eea30b5861f6b28e6f7e4604f748b811bf1b3a933df9016d3aa30ddba93fb762"
+  url "https://github.com/Goopil/rabbit-rs/releases/download/v0.3.15/php_rabbit_rs-v0.3.15_php8.4-arm64-darwin-bsdlibc-nts.zip"
+  sha256 "c751c00bb558f2df05137fec890c03ba25353394e849a292d0ee2201084bc369"
   license "MIT"
 
   livecheck do
@@ -14,8 +14,8 @@ class RabbitRs < Formula
 
   # PHP 8.5 macOS arm64 NTS binary.
   resource "php85" do
-    url "https://github.com/Goopil/rabbit-rs/releases/download/v0.3.14/php_rabbit_rs-v0.3.14_php8.5-arm64-darwin-bsdlibc-nts.zip"
-    sha256 "cadb28157b1ca8cb6b0bba1efc36ee1320370ba04ae41725cc6d40538cecf259"
+    url "https://github.com/Goopil/rabbit-rs/releases/download/v0.3.15/php_rabbit_rs-v0.3.15_php8.5-arm64-darwin-bsdlibc-nts.zip"
+    sha256 "8dd13feeccdb02874f0457306d199236d52eed86f27a5d23c9364a4926bb097b"
   end
 
   def install
